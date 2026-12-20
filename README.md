@@ -1,1 +1,1 @@
-Basics of Python Practice
+VALUE ADDED COURSE
