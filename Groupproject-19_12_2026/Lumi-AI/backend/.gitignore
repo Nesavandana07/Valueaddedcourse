@@ -1,0 +1,7 @@
+.env
+.session_secret
+lumi_ai.db
+lumi_ai.db-shm
+lumi_ai.db-wal
+__pycache__/
+*.pyc

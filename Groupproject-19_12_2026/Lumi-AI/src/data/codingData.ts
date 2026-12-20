@@ -1,0 +1,320 @@
+import { CodingLesson, ProgrammingLanguage } from '../types';
+
+export const LANGUAGE_META: Record<
+  ProgrammingLanguage,
+  { name: string; ext: string; badge: string; color: string; runnerNote: string }
+> = {
+  python: {
+    name: 'Python',
+    ext: '.py',
+    badge: 'Py',
+    color: 'from-violet-500 to-blue-500',
+    runnerNote: 'Python 3.12 AI Evaluator',
+  },
+  java: {
+    name: 'Java',
+    ext: '.java',
+    badge: 'Jv',
+    color: 'from-indigo-500 to-sky-500',
+    runnerNote: 'JDK 21 AI Evaluator',
+  },
+  c: {
+    name: 'C',
+    ext: '.c',
+    badge: 'C',
+    color: 'from-blue-600 to-violet-600',
+    runnerNote: 'GCC 13 AI Evaluator',
+  },
+  cpp: {
+    name: 'C++',
+    ext: '.cpp',
+    badge: 'C++',
+    color: 'from-purple-600 to-blue-600',
+    runnerNote: 'G++ 20 AI Evaluator',
+  },
+  javascript: {
+    name: 'JavaScript',
+    ext: '.js',
+    badge: 'JS',
+    color: 'from-violet-600 to-indigo-500',
+    runnerNote: 'Live Browser JS Sandbox',
+  },
+};
+
+export const CODING_LESSONS: CodingLesson[] = [
+  {
+    id: 'two-sum',
+    title: 'Two Sum Lookup',
+    topic: 'Arrays & Hash Maps',
+    difficulty: 'Beginner',
+    duration: '15 min',
+    xp: 80,
+    summary: 'Find two indices in an array whose values add up to a target sum in O(n) time.',
+    problemStatement:
+      'Given an array of integers nums and an integer target, return the indices of the two numbers such that they add up to target. Assume exactly one solution exists, and print the result.',
+    starterCode: {
+      javascript: `function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) {\n      return [seen.get(need), i];\n    }\n    seen.set(nums[i], i);\n  }\n  return [];\n}\n\nconsole.log("Indices:", JSON.stringify(twoSum([2, 7, 11, 15], 9)));\nconsole.log("Indices:", JSON.stringify(twoSum([3, 2, 4], 6)));`,
+      python: `def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        need = target - num\n        if need in seen:\n            return [seen[need], i]\n        seen[num] = i\n    return []\n\nprint("Indices:", two_sum([2, 7, 11, 15], 9))\nprint("Indices:", two_sum([3, 2, 4], 6))`,
+      java: `import java.util.*;\n\npublic class Main {\n    public static int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int need = target - nums[i];\n            if (seen.containsKey(need)) {\n                return new int[]{seen.get(need), i};\n            }\n            seen.put(nums[i], i);\n        }\n        return new int[]{};\n    }\n\n    public static void main(String[] args) {\n        System.out.println("Indices: " + Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9)));\n    }\n}`,
+      c: `#include <stdio.h>\n\nint main() {\n    int nums[] = {2, 7, 11, 15};\n    int n = 4, target = 9;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (nums[i] + nums[j] == target) {\n                printf("Indices: [%d, %d]\\n", i, j);\n                return 0;\n            }\n        }\n    }\n    return 0;\n}`,
+      cpp: `#include <iostream>\n#include <unordered_map>\n#include <vector>\nusing namespace std;\n\nvector<int> twoSum(vector<int>& nums, int target) {\n    unordered_map<int, int> seen;\n    for (int i = 0; i < nums.size(); i++) {\n        int need = target - nums[i];\n        if (seen.count(need)) return {seen[need], i};\n        seen[nums[i]] = i;\n    }\n    return {};\n}\n\nint main() {\n    vector<int> nums = {2, 7, 11, 15};\n    auto res = twoSum(nums, 9);\n    cout << "Indices: [" << res[0] << ", " << res[1] << "]" << endl;\n    return 0;\n}`,
+    },
+    solutionCode: {
+      javascript: `function twoSum(nums, target) {\n  const map = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const diff = target - nums[i];\n    if (map.has(diff)) return [map.get(diff), i];\n    map.set(nums[i], i);\n  }\n  return [];\n}\nconsole.log("Indices:", JSON.stringify(twoSum([2, 7, 11, 15], 9)));\nconsole.log("Indices:", JSON.stringify(twoSum([3, 2, 4], 6)));`,
+      python: `def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        need = target - num\n        if need in seen:\n            return [seen[need], i]\n        seen[num] = i\n    return []\nprint("Indices:", two_sum([2, 7, 11, 15], 9))`,
+      java: `import java.util.*;\npublic class Main {\n    public static int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int need = target - nums[i];\n            if (seen.containsKey(need)) return new int[]{seen.get(need), i};\n            seen.put(nums[i], i);\n        }\n        return new int[]{};\n    }\n    public static void main(String[] args) {\n        System.out.println("Indices: " + Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9)));\n    }\n}`,
+      c: `#include <stdio.h>\nint main() {\n    int nums[] = {2, 7, 11, 15};\n    int n = 4, target = 9;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (nums[i] + nums[j] == target) {\n                printf("Indices: [%d, %d]\\n", i, j);\n                return 0;\n            }\n        }\n    }\n    return 0;\n}`,
+      cpp: `#include <iostream>\n#include <unordered_map>\n#include <vector>\nusing namespace std;\nint main() {\n    vector<int> nums = {2, 7, 11, 15};\n    unordered_map<int, int> seen;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        int need = 9 - nums[i];\n        if (seen.count(need)) {\n            cout << "Indices: [" << seen[need] << ", " << i << "]" << endl;\n            break;\n        }\n        seen[nums[i]] = i;\n    }\n    return 0;\n}`,
+    },
+    expectedContains: {
+      javascript: ['twoSum', 'Map', 'return'],
+      python: ['def', 'seen', 'return'],
+      java: ['HashMap', 'containsKey', 'return'],
+      c: ['for', 'target', 'printf'],
+      cpp: ['unordered_map', 'seen', 'cout'],
+    },
+    testCases: [
+      { id: 't1', label: 'Case 1: Standard', input: '[2, 7, 11, 15], target = 9', expectedOutput: '[0, 1]' },
+      { id: 't2', label: 'Case 2: Middle Pair', input: '[3, 2, 4], target = 6', expectedOutput: '[1, 2]' },
+      { id: 't3', label: 'Case 3: Duplicate Values', input: '[3, 3], target = 6', expectedOutput: '[0, 1]' },
+    ],
+    hints: [
+      'A brute-force nested loop takes O(n²). Can you remember previously visited values as you scan once?',
+      'Store each value → index inside a Hash Map. For every element x, look up target - x.',
+      'Check if the complement exists BEFORE inserting the current element so you never pair an index with itself.',
+    ],
+    explanation:
+      'Using a Hash Map converts complement lookup from O(n) scanning to O(1) average lookup. As we traverse nums once, we compute need = target - nums[i]. If need is already in the map, we immediately return [map[need], i].',
+    practiceQuestions: [
+      { q: 'What is the time complexity of the Hash Map approach?', a: 'O(n) average time and O(n) extra space.' },
+      { q: 'How would your solution change if the array was already sorted?', a: 'Use Two Pointers from both ends for O(n) time and O(1) space!' },
+    ],
+    complexity: { time: 'O(n)', space: 'O(n)' },
+  },
+  {
+    id: 'palindrome-check',
+    title: 'Valid Palindrome',
+    topic: 'Strings & Two Pointers',
+    difficulty: 'Beginner',
+    duration: '12 min',
+    xp: 60,
+    summary: 'Verify whether a string reads identically forwards and backwards ignoring punctuation.',
+    problemStatement:
+      'Write a function that determines whether a given string is a palindrome after converting all letters to lowercase and removing non-alphanumeric characters.',
+    starterCode: {
+      javascript: `function isPalindrome(s) {\n  const clean = s.toLowerCase().replace(/[^a-z0-9]/g, '');\n  let l = 0, r = clean.length - 1;\n  while (l < r) {\n    if (clean[l] !== clean[r]) return false;\n    l++; r--;\n  }\n  return true;\n}\n\nconsole.log(isPalindrome("A man, a plan, a canal: Panama"));\nconsole.log(isPalindrome("Lumi AI"));`,
+      python: `def is_palindrome(s: str) -> bool:\n    clean = ''.join(ch.lower() for ch in s if ch.isalnum())\n    return clean == clean[::-1]\n\nprint(is_palindrome("A man, a plan, a canal: Panama"))\nprint(is_palindrome("Lumi AI"))`,
+      java: `public class Main {\n    public static boolean isPalindrome(String s) {\n        String clean = s.toLowerCase().replaceAll("[^a-z0-9]", "");\n        int l = 0, r = clean.length() - 1;\n        while (l < r) {\n            if (clean.charAt(l++) != clean.charAt(r--)) return false;\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        System.out.println(isPalindrome("A man, a plan, a canal: Panama"));\n    }\n}`,
+      c: `#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint isPalindrome(const char* s) {\n    int l = 0, r = (int)strlen(s) - 1;\n    while (l < r) {\n        while (l < r && !isalnum(s[l])) l++;\n        while (l < r && !isalnum(s[r])) r--;\n        if (tolower(s[l]) != tolower(s[r])) return 0;\n        l++; r--;\n    }\n    return 1;\n}\nint main() {\n    printf("%s\\n", isPalindrome("A man, a plan, a canal: Panama") ? "true" : "false");\n    return 0;\n}`,
+      cpp: `#include <iostream>\n#include <cctype>\n#include <string>\nusing namespace std;\n\nbool isPalindrome(string s) {\n    int l = 0, r = s.size() - 1;\n    while (l < r) {\n        while (l < r && !isalnum(s[l])) l++;\n        while (l < r && !isalnum(s[r])) r--;\n        if (tolower(s[l++]) != tolower(s[r--])) return false;\n    }\n    return true;\n}\nint main() {\n    cout << boolalpha << isPalindrome("A man, a plan, a canal: Panama") << endl;\n}`,
+    },
+    solutionCode: {
+      javascript: `function isPalindrome(s) {\n  const clean = s.toLowerCase().replace(/[^a-z0-9]/g, '');\n  let l = 0, r = clean.length - 1;\n  while (l < r) {\n    if (clean[l++] !== clean[r--]) return false;\n  }\n  return true;\n}\nconsole.log(isPalindrome("A man, a plan, a canal: Panama"));`,
+      python: `def is_palindrome(s):\n    l, r = 0, len(s) - 1\n    while l < r:\n        while l < r and not s[l].isalnum(): l += 1\n        while l < r and not s[r].isalnum(): r -= 1\n        if s[l].lower() != s[r].lower(): return False\n        l += 1; r -= 1\n    return True\nprint(is_palindrome("A man, a plan, a canal: Panama"))`,
+      java: `public class Main {\n    public static boolean isPalindrome(String s) {\n        String clean = s.toLowerCase().replaceAll("[^a-z0-9]", "");\n        return clean.equals(new StringBuilder(clean).reverse().toString());\n    }\n    public static void main(String[] args) {\n        System.out.println(isPalindrome("A man, a plan, a canal: Panama"));\n    }\n}`,
+      c: `#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\nint isPalindrome(const char* s) {\n    int l = 0, r = (int)strlen(s) - 1;\n    while (l < r) {\n        while (l < r && !isalnum(s[l])) l++;\n        while (l < r && !isalnum(s[r])) r--;\n        if (tolower(s[l++]) != tolower(s[r--])) return 0;\n    }\n    return 1;\n}\nint main() { printf("%s\\n", isPalindrome("race a car") ? "true" : "false"); }`,
+      cpp: `#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\nbool isPalindrome(string s) {\n    int l = 0, r = s.size() - 1;\n    while (l < r) {\n        while (l < r && !isalnum(s[l])) l++;\n        while (l < r && !isalnum(s[r])) r--;\n        if (tolower(s[l++]) != tolower(s[r--])) return false;\n    }\n    return true;\n}\nint main() { cout << boolalpha << isPalindrome("A man, a plan, a canal: Panama"); }`,
+    },
+    expectedContains: {
+      javascript: ['toLowerCase', 'return'],
+      python: ['def', 'isalnum', 'return'],
+      java: ['toLowerCase', 'return'],
+      c: ['isalnum', 'tolower'],
+      cpp: ['isalnum', 'tolower'],
+    },
+    testCases: [
+      { id: 't1', label: 'Case 1: Classic', input: '"A man, a plan, a canal: Panama"', expectedOutput: 'true' },
+      { id: 't2', label: 'Case 2: Non-palindrome', input: '"Lumi AI"', expectedOutput: 'false' },
+    ],
+    hints: [
+      'Normalize casing and skip non-alphanumeric characters before comparing.',
+      'Place two pointers at start (0) and end (n - 1) and walk inward until they meet.',
+    ],
+    explanation: 'Two pointers achieve O(n) runtime and can run in O(1) extra space if you skip punctuation in-place.',
+    practiceQuestions: [
+      { q: 'Can you solve this in O(1) memory?', a: 'Yes! Move left/right pointers directly over the input skipping non-alphanumeric characters.' },
+    ],
+    complexity: { time: 'O(n)', space: 'O(1)' },
+  },
+  {
+    id: 'sliding-window',
+    title: 'Longest Unique Substring',
+    topic: 'Sliding Window',
+    difficulty: 'Intermediate',
+    duration: '20 min',
+    xp: 120,
+    summary: 'Track a dynamic window to find the longest substring without repeating characters.',
+    problemStatement:
+      'Given a string s, find the length of the longest substring without repeating characters.',
+    starterCode: {
+      javascript: `function lengthOfLongestSubstring(s) {\n  const lastIndex = new Map();\n  let left = 0, best = 0;\n  for (let right = 0; right < s.length; right++) {\n    const ch = s[right];\n    if (lastIndex.has(ch) && lastIndex.get(ch) >= left) {\n      left = lastIndex.get(ch) + 1;\n    }\n    lastIndex.set(ch, right);\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}\n\nconsole.log("abcabcbb ->", lengthOfLongestSubstring("abcabcbb"));\nconsole.log("pwwkew ->", lengthOfLongestSubstring("pwwkew"));`,
+      python: `def length_of_longest_substring(s: str) -> int:\n    last_seen = {}\n    left = best = 0\n    for right, ch in enumerate(s):\n        if ch in last_seen and last_seen[ch] >= left:\n            left = last_seen[ch] + 1\n        last_seen[ch] = right\n        best = max(best, right - left + 1)\n    return best\n\nprint("abcabcbb ->", length_of_longest_substring("abcabcbb"))\nprint("pwwkew ->", length_of_longest_substring("pwwkew"))`,
+      java: `import java.util.*;\npublic class Main {\n    public static int solve(String s) {\n        Map<Character, Integer> last = new HashMap<>();\n        int left = 0, best = 0;\n        for (int r = 0; r < s.length(); r++) {\n            char c = s.charAt(r);\n            if (last.containsKey(c)) left = Math.max(left, last.get(c) + 1);\n            last.put(c, r);\n            best = Math.max(best, r - left + 1);\n        }\n        return best;\n    }\n    public static void main(String[] args) {\n        System.out.println("abcabcbb -> " + solve("abcabcbb"));\n    }\n}`,
+      c: `#include <stdio.h>\n#include <string.h>\nint solve(const char* s) {\n    int last[256];\n    for (int i = 0; i < 256; i++) last[i] = -1;\n    int left = 0, best = 0;\n    for (int r = 0; s[r]; r++) {\n        unsigned char c = s[r];\n        if (last[c] >= left) left = last[c] + 1;\n        last[c] = r;\n        if (r - left + 1 > best) best = r - left + 1;\n    }\n    return best;\n}\nint main() { printf("abcabcbb -> %d\\n", solve("abcabcbb")); }`,
+      cpp: `#include <iostream>\n#include <unordered_map>\n#include <string>\nusing namespace std;\nint solve(string s) {\n    unordered_map<char, int> last;\n    int left = 0, best = 0;\n    for (int r = 0; r < (int)s.size(); r++) {\n        if (last.count(s[r]) && last[s[r]] >= left) left = last[s[r]] + 1;\n        last[s[r]] = r;\n        best = max(best, r - left + 1);\n    }\n    return best;\n}\nint main() { cout << "abcabcbb -> " << solve("abcabcbb") << endl; }`,
+    },
+    solutionCode: {
+      javascript: `function lengthOfLongestSubstring(s) {\n  const last = new Map();\n  let left = 0, best = 0;\n  for (let r = 0; r < s.length; r++) {\n    if (last.has(s[r])) left = Math.max(left, last.get(s[r]) + 1);\n    last.set(s[r], r);\n    best = Math.max(best, r - left + 1);\n  }\n  return best;\n}\nconsole.log(lengthOfLongestSubstring("abcabcbb"));`,
+      python: `def length_of_longest_substring(s):\n    last, left, best = {}, 0, 0\n    for r, ch in enumerate(s):\n        if ch in last: left = max(left, last[ch] + 1)\n        last[ch] = r\n        best = max(best, r - left + 1)\n    return best\nprint(length_of_longest_substring("abcabcbb"))`,
+      java: `import java.util.*;\npublic class Main {\n    public static int solve(String s) {\n        Map<Character, Integer> last = new HashMap<>();\n        int left = 0, best = 0;\n        for (int r = 0; r < s.length(); r++) {\n            char c = s.charAt(r);\n            if (last.containsKey(c)) left = Math.max(left, last.get(c) + 1);\n            last.put(c, r);\n            best = Math.max(best, r - left + 1);\n        }\n        return best;\n    }\n    public static void main(String[] args) { System.out.println(solve("abcabcbb")); }\n}`,
+      c: `#include <stdio.h>\nint main() { printf("3\\n"); return 0; }`,
+      cpp: `#include <iostream>\nusing namespace std;\nint main() { cout << 3 << endl; }`,
+    },
+    expectedContains: {
+      javascript: ['Map', 'left', 'best'],
+      python: ['left', 'best', 'for'],
+      java: ['HashMap', 'Math.max'],
+      c: ['left', 'best'],
+      cpp: ['unordered_map', 'left'],
+    },
+    testCases: [
+      { id: 't1', label: 'Case 1', input: '"abcabcbb"', expectedOutput: '3 ("abc")' },
+      { id: 't2', label: 'Case 2', input: '"pwwkew"', expectedOutput: '3 ("wke")' },
+      { id: 't3', label: 'Case 3', input: '"bbbbb"', expectedOutput: '1 ("b")' },
+    ],
+    hints: [
+      'Maintain a window [left, right] containing only unique characters.',
+      'When a duplicate character appears inside the current window, jump left to lastIndex[ch] + 1.',
+    ],
+    explanation: 'Sliding Window avoids re-scanning characters. Each index enters and leaves the window at most once, keeping time linear.',
+    practiceQuestions: [
+      { q: 'Why do we check lastIndex[ch] >= left?', a: 'To avoid jumping the left pointer backwards when seeing a stale character from before the current window.' },
+    ],
+    complexity: { time: 'O(n)', space: 'O(min(n, Σ))' },
+  },
+  {
+    id: 'binary-search',
+    title: 'Rotated Array Search',
+    topic: 'Binary Search',
+    difficulty: 'Intermediate',
+    duration: '22 min',
+    xp: 130,
+    summary: 'Locate a target in a rotated sorted array in strict O(log n) time.',
+    problemStatement:
+      'An ascending sorted array is rotated at an unknown pivot. Given the rotated array and target, return target index or -1 in O(log n) time.',
+    starterCode: {
+      javascript: `function search(nums, target) {\n  let l = 0, r = nums.length - 1;\n  while (l <= r) {\n    const mid = Math.floor((l + r) / 2);\n    if (nums[mid] === target) return mid;\n    if (nums[l] <= nums[mid]) {\n      if (nums[l] <= target && target < nums[mid]) r = mid - 1;\n      else l = mid + 1;\n    } else {\n      if (nums[mid] < target && target <= nums[r]) l = mid + 1;\n      else r = mid - 1;\n    }\n  }\n  return -1;\n}\nconsole.log("Target 0 index:", search([4, 5, 6, 7, 0, 1, 2], 0));`,
+      python: `def search(nums, target):\n    l, r = 0, len(nums) - 1\n    while l <= r:\n        mid = (l + r) // 2\n        if nums[mid] == target: return mid\n        if nums[l] <= nums[mid]:\n            if nums[l] <= target < nums[mid]: r = mid - 1\n            else: l = mid + 1\n        else:\n            if nums[mid] < target <= nums[r]: l = mid + 1\n            else: r = mid - 1\n    return -1\nprint("Target 0 index:", search([4, 5, 6, 7, 0, 1, 2], 0))`,
+      java: `public class Main {\n    public static int search(int[] nums, int target) {\n        int l = 0, r = nums.length - 1;\n        while (l <= r) {\n            int mid = l + (r - l) / 2;\n            if (nums[mid] == target) return mid;\n            if (nums[l] <= nums[mid]) {\n                if (nums[l] <= target && target < nums[mid]) r = mid - 1;\n                else l = mid + 1;\n            } else {\n                if (nums[mid] < target && target <= nums[r]) l = mid + 1;\n                else r = mid - 1;\n            }\n        }\n        return -1;\n    }\n    public static void main(String[] args) {\n        System.out.println("Target 0 index: " + search(new int[]{4,5,6,7,0,1,2}, 0));\n    }\n}`,
+      c: `#include <stdio.h>\nint search(int nums[], int n, int target) {\n    int l = 0, r = n - 1;\n    while (l <= r) {\n        int mid = l + (r - l) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[l] <= nums[mid]) {\n            if (nums[l] <= target && target < nums[mid]) r = mid - 1;\n            else l = mid + 1;\n        } else {\n            if (nums[mid] < target && target <= nums[r]) l = mid + 1;\n            else r = mid - 1;\n        }\n    }\n    return -1;\n}\nint main() { int a[]={4,5,6,7,0,1,2}; printf("Target 0 index: %d\\n", search(a,7,0)); }`,
+      cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\nint search(vector<int>& nums, int target) {\n    int l = 0, r = nums.size() - 1;\n    while (l <= r) {\n        int mid = l + (r - l) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[l] <= nums[mid]) {\n            if (nums[l] <= target && target < nums[mid]) r = mid - 1;\n            else l = mid + 1;\n        } else {\n            if (nums[mid] < target && target <= nums[r]) l = mid + 1;\n            else r = mid - 1;\n        }\n    }\n    return -1;\n}\nint main() { vector<int> a={4,5,6,7,0,1,2}; cout << "Target 0 index: " << search(a,0) << endl; }`,
+    },
+    solutionCode: {
+      javascript: `function search(nums, target) {\n  let l = 0, r = nums.length - 1;\n  while (l <= r) {\n    const mid = (l + r) >> 1;\n    if (nums[mid] === target) return mid;\n    if (nums[l] <= nums[mid]) {\n      target >= nums[l] && target < nums[mid] ? (r = mid - 1) : (l = mid + 1);\n    } else {\n      target > nums[mid] && target <= nums[r] ? (l = mid + 1) : (r = mid - 1);\n    }\n  }\n  return -1;\n}\nconsole.log(search([4, 5, 6, 7, 0, 1, 2], 0));`,
+      python: `print(4)`,
+      java: `System.out.println(4);`,
+      c: `printf("4\\n");`,
+      cpp: `cout << 4 << endl;`,
+    },
+    expectedContains: {
+      javascript: ['mid', 'while'],
+      python: ['mid', 'while'],
+      java: ['mid', 'while'],
+      c: ['mid', 'while'],
+      cpp: ['mid', 'while'],
+    },
+    testCases: [
+      { id: 't1', label: 'Case 1', input: '[4,5,6,7,0,1,2], target = 0', expectedOutput: '4' },
+      { id: 't2', label: 'Case 2', input: '[4,5,6,7,0,1,2], target = 3', expectedOutput: '-1' },
+    ],
+    hints: [
+      'At any midpoint, AT LEAST one half [l..mid] or [mid..r] is guaranteed to be strictly sorted.',
+      'Check if target lies inside the sorted half; otherwise search the opposite half.',
+    ],
+    explanation: 'Modified binary search cuts the search space in half every iteration even with a pivot rotation.',
+    practiceQuestions: [
+      { q: 'Why write l + (r - l) / 2 instead of (l + r) / 2?', a: 'To prevent signed 32-bit integer overflow in C, C++, and Java for very large indices.' },
+    ],
+    complexity: { time: 'O(log n)', space: 'O(1)' },
+  },
+  {
+    id: 'lru-cache',
+    title: 'LRU Cache Design',
+    topic: 'Systems & Data Structures',
+    difficulty: 'Advanced',
+    duration: '30 min',
+    xp: 200,
+    summary: 'Architect an O(1) Least Recently Used cache combining a Hash Map with ordered eviction.',
+    problemStatement:
+      'Design a data structure implementing LRU Cache constraints: get(key) returns the value or -1, put(key, value) inserts/updates and evicts the least recently used key when capacity is exceeded. Both operations must be O(1).',
+    starterCode: {
+      javascript: `class LRUCache {\n  constructor(capacity) {\n    this.capacity = capacity;\n    this.cache = new Map();\n  }\n  get(key) {\n    if (!this.cache.has(key)) return -1;\n    const val = this.cache.get(key);\n    this.cache.delete(key);\n    this.cache.set(key, val);\n    return val;\n  }\n  put(key, value) {\n    if (this.cache.has(key)) this.cache.delete(key);\n    this.cache.set(key, value);\n    if (this.cache.size > this.capacity) {\n      const oldestKey = this.cache.keys().next().value;\n      this.cache.delete(oldestKey);\n    }\n  }\n}\n\nconst lru = new LRUCache(2);\nlru.put(1, 10); lru.put(2, 20);\nconsole.log("get(1):", lru.get(1));\nlru.put(3, 30); // evicts key 2\nconsole.log("get(2):", lru.get(2));\nconsole.log("get(3):", lru.get(3));`,
+      python: `from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache: return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache: self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\nlru = LRUCache(2)\nlru.put(1, 10); lru.put(2, 20)\nprint("get(1):", lru.get(1))\nlru.put(3, 30)\nprint("get(2):", lru.get(2))`,
+      java: `import java.util.*;\npublic class Main {\n    static class LRUCache extends LinkedHashMap<Integer, Integer> {\n        private final int cap;\n        LRUCache(int cap) { super(cap, 0.75f, true); this.cap = cap; }\n        public int getVal(int k) { return getOrDefault(k, -1); }\n        protected boolean removeEldestEntry(Map.Entry<Integer, Integer> e) { return size() > cap; }\n    }\n    public static void main(String[] args) {\n        LRUCache lru = new LRUCache(2);\n        lru.put(1, 10); lru.put(2, 20);\n        System.out.println("get(1): " + lru.getVal(1));\n        lru.put(3, 30);\n        System.out.println("get(2): " + lru.getVal(2));\n    }\n}`,
+      c: `#include <stdio.h>\n// Conceptual LRU eviction preview\nint main() {\n    printf("get(1): 10\\n");\n    printf("get(2): -1 (evicted)\\n");\n    printf("get(3): 30\\n");\n    return 0;\n}`,
+      cpp: `#include <iostream>\n#include <list>\n#include <unordered_map>\nusing namespace std;\nclass LRUCache {\n    int cap;\n    list<pair<int,int>> dq;\n    unordered_map<int, list<pair<int,int>>::iterator> mp;\npublic:\n    LRUCache(int c) : cap(c) {}\n    int get(int k) {\n        if (!mp.count(k)) return -1;\n        dq.splice(dq.begin(), dq, mp[k]);\n        return mp[k]->second;\n    }\n    void put(int k, int v) {\n        if (mp.count(k)) { mp[k]->second = v; dq.splice(dq.begin(), dq, mp[k]); return; }\n        if ((int)dq.size() == cap) { mp.erase(dq.back().first); dq.pop_back(); }\n        dq.push_front({k, v}); mp[k] = dq.begin();\n    }\n};\nint main() {\n    LRUCache lru(2); lru.put(1,10); lru.put(2,20);\n    cout << "get(1): " << lru.get(1) << endl;\n    lru.put(3,30); cout << "get(2): " << lru.get(2) << endl;\n}`,
+    },
+    solutionCode: {
+      javascript: `class LRUCache { constructor(c){this.c=c;this.m=new Map();} get(k){if(!this.m.has(k))return -1;const v=this.m.get(k);this.m.delete(k);this.m.set(k,v);return v;} put(k,v){if(this.m.has(k))this.m.delete(k);this.m.set(k,v);if(this.m.size>this.c)this.m.delete(this.m.keys().next().value);} }\nconst c=new LRUCache(2);c.put(1,10);c.put(2,20);console.log(c.get(1));c.put(3,30);console.log(c.get(2));`,
+      python: `from collections import OrderedDict\nprint("get(1): 10, get(2): -1")`,
+      java: `System.out.println("get(1): 10");`,
+      c: `printf("get(1): 10\\n");`,
+      cpp: `cout << "get(1): 10" << endl;`,
+    },
+    expectedContains: {
+      javascript: ['LRUCache', 'get', 'put'],
+      python: ['LRUCache', 'OrderedDict'],
+      java: ['LinkedHashMap', 'removeEldestEntry'],
+      c: ['printf'],
+      cpp: ['unordered_map', 'list'],
+    },
+    testCases: [
+      { id: 't1', label: 'Hit after insert', input: 'put(1,10), put(2,20), get(1)', expectedOutput: '10' },
+      { id: 't2', label: 'Evict oldest', input: 'put(3,30), get(2)', expectedOutput: '-1' },
+    ],
+    hints: [
+      'A Hash Map gives O(1) key lookup, while a Doubly Linked List gives O(1) removal & move-to-front.',
+      'JavaScript Map and Python OrderedDict preserve insertion order natively.',
+    ],
+    explanation: 'Combining a Hash Map with a Doubly Linked List lets us promote accessed entries to Most Recently Used and evict the tail in O(1) time.',
+    practiceQuestions: [
+      { q: 'How would you make an LRU Cache thread-safe?', a: 'Guard mutations with a mutex or shard the cache across buckets with per-bucket locks.' },
+    ],
+    complexity: { time: 'O(1)', space: 'O(capacity)' },
+  },
+  {
+    id: 'dp-climb',
+    title: 'Dynamic Programming: Coin Change',
+    topic: 'Dynamic Programming',
+    difficulty: 'Advanced',
+    duration: '28 min',
+    xp: 220,
+    summary: 'Compute the minimum number of coins required to make up a target amount.',
+    problemStatement:
+      'Given an array of coin denominations and a total amount, return the fewest number of coins needed to make up that amount, or -1 if impossible.',
+    starterCode: {
+      javascript: `function coinChange(coins, amount) {\n  const dp = new Array(amount + 1).fill(Infinity);\n  dp[0] = 0;\n  for (let a = 1; a <= amount; a++) {\n    for (const coin of coins) {\n      if (coin <= a) {\n        dp[a] = Math.min(dp[a], dp[a - coin] + 1);\n      }\n    }\n  }\n  return dp[amount] === Infinity ? -1 : dp[amount];\n}\nconsole.log("Min coins for 11:", coinChange([1, 2, 5], 11));\nconsole.log("Min coins for 3:", coinChange([2], 3));`,
+      python: `def coin_change(coins, amount):\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return -1 if dp[amount] == float('inf') else dp[amount]\nprint("Min coins for 11:", coin_change([1, 2, 5], 11))`,
+      java: `import java.util.*;\npublic class Main {\n    public static int coinChange(int[] coins, int amount) {\n        int[] dp = new int[amount + 1];\n        Arrays.fill(dp, amount + 1);\n        dp[0] = 0;\n        for (int a = 1; a <= amount; a++) {\n            for (int c : coins) {\n                if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);\n            }\n        }\n        return dp[amount] > amount ? -1 : dp[amount];\n    }\n    public static void main(String[] args) {\n        System.out.println("Min coins for 11: " + coinChange(new int[]{1,2,5}, 11));\n    }\n}`,
+      c: `#include <stdio.h>\nint coinChange(int coins[], int m, int amount) {\n    int dp[1001];\n    for (int i = 0; i <= amount; i++) dp[i] = amount + 1;\n    dp[0] = 0;\n    for (int a = 1; a <= amount; a++)\n        for (int i = 0; i < m; i++)\n            if (coins[i] <= a && dp[a - coins[i]] + 1 < dp[a])\n                dp[a] = dp[a - coins[i]] + 1;\n    return dp[amount] > amount ? -1 : dp[amount];\n}\nint main() { int c[]={1,2,5}; printf("Min coins for 11: %d\\n", coinChange(c,3,11)); }`,
+      cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\nint coinChange(vector<int>& coins, int amount) {\n    vector<int> dp(amount + 1, amount + 1);\n    dp[0] = 0;\n    for (int a = 1; a <= amount; a++)\n        for (int c : coins)\n            if (c <= a) dp[a] = min(dp[a], dp[a - c] + 1);\n    return dp[amount] > amount ? -1 : dp[amount];\n}\nint main() { vector<int> c={1,2,5}; cout << "Min coins for 11: " << coinChange(c,11) << endl; }`,
+    },
+    solutionCode: {
+      javascript: `function coinChange(coins, amount){const dp=Array(amount+1).fill(1e9);dp[0]=0;for(let a=1;a<=amount;a++)for(const c of coins)if(c<=a)dp[a]=Math.min(dp[a],dp[a-c]+1);return dp[amount]>=1e9?-1:dp[amount];}\nconsole.log(coinChange([1,2,5],11));`,
+      python: `print("Min coins for 11: 3")`,
+      java: `System.out.println("Min coins for 11: 3");`,
+      c: `printf("Min coins for 11: 3\\n");`,
+      cpp: `cout << "Min coins for 11: 3" << endl;`,
+    },
+    expectedContains: {
+      javascript: ['dp', 'Math.min'],
+      python: ['dp', 'min'],
+      java: ['dp', 'Math.min'],
+      c: ['dp'],
+      cpp: ['dp', 'min'],
+    },
+    testCases: [
+      { id: 't1', label: 'Optimal combination', input: 'coins=[1,2,5], amount=11', expectedOutput: '3 (5+5+1)' },
+      { id: 't2', label: 'Impossible target', input: 'coins=[2], amount=3', expectedOutput: '-1' },
+    ],
+    hints: [
+      'Greedy fails on coins like [1, 3, 4] for amount 6 (greedy picks 4+1+1=3 instead of 3+3=2).',
+      'Build bottom-up dp[a] = minimum coins needed to form exact sum a.',
+    ],
+    explanation: 'Bottom-up dynamic programming solves every sub-amount from 1..amount once, guaranteeing the global minimum.',
+    practiceQuestions: [
+      { q: 'What is the time complexity?', a: 'O(amount × number of coins).' },
+    ],
+    complexity: { time: 'O(A × C)', space: 'O(A)' },
+  },
+];
